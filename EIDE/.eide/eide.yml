@@ -1,0 +1,241 @@
+version: "4.1"
+name: project
+type: ARM
+deviceName: null
+packDir: null
+srcDirs: []
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: Application
+      files:
+        - path: ../Application/gd32f10x_it.c
+        - path: ../Application/main.c
+        - path: ../Application/systick.c
+        - path: ../Application/i2c.c
+      folders: []
+    - name: CMSIS
+      files:
+        - path: ../Firmware/CMSIS/GD/GD32F10x/Source/system_gd32f10x.c
+      folders: []
+    - name: Peripherals
+      files:
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_adc.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_bkp.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_can.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_crc.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_dac.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_dbg.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_dma.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_enet.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_exmc.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_exti.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_fmc.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_fwdgt.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_gpio.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_i2c.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_misc.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_pmu.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_rcu.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_rtc.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_sdio.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_spi.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_timer.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_usart.c
+        - path: ../Firmware/GD32F10x_standard_peripheral/Source/gd32f10x_wwdgt.c
+      folders: []
+    - name: Startup
+      files:
+        - path: ../Firmware/CMSIS/GD/GD32F10x/Source/ARM/startup_gd32f10x_cl.s
+        - path: ../Firmware/CMSIS/GD/GD32F10x/Source/ARM/startup_gd32f10x_hd.s
+        - path: ../Firmware/CMSIS/GD/GD32F10x/Source/ARM/startup_gd32f10x_md.s
+        - path: ../Firmware/CMSIS/GD/GD32F10x/Source/ARM/startup_gd32f10x_xd.s
+      folders: []
+    - name: Utilities
+      files:
+        - path: ../Utilities/sensor/sensor.c
+        - path: ../Utilities/slave/slave.c
+        - path: ../Utilities/timer/timer.c
+        - path: ../Utilities/gd32f10x_eval.c
+        - path: ../Utilities/iic1/iic1.c
+        - path: ../Utilities/bh1750/bh1750.c
+        - path: ../Utilities/uart4/uart4.c
+        - path: ../Utilities/RS485/rs485.c
+        - path: ../Utilities/CUSTOM/SendData.c
+        - path: ../Utilities/Relay/Relay.c
+        - path: ../Utilities/SteerGear/SteerGear.c
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 8277dd6bb0a08b9d14fffd8547ca59ea
+targets:
+  project:
+    cppPreprocessAttrs:
+      defineList:
+        - USE_STDPERIPH_DRIVER
+        - GD32F10X_HD
+      incList:
+        - ../Firmware/CMSIS/GD/GD32F10x/Include
+        - ../Firmware/CMSIS
+        - ../Utilities
+        - ../Application
+        - ../Utilities/LCD_common
+        - ../Firmware/GD32F10x_standard_peripheral/Include
+        - ../Utilities/key
+        - ../Utilities/millimeter
+        - ../Utilities/oled
+        - ../Utilities/sensor
+        - ../Utilities/slave
+        - ../Utilities/iic
+        - ../Utilities/timer
+        - ../Utilities/zigbee
+        - ../Utilities/ESP8266
+        - ../Utilities/MQTT
+        - ../Utilities/MQTT/MQTTPacket
+        - ../Utilities/MQTT/MQTTClient-RT
+        - ../Utilities/MQTT/MQTTPacket/src
+        - ../Utilities/iic1
+        - ../Utilities/bh1750
+        - ../Utilities/ch4
+        - ../Utilities/uart4
+        - ../Utilities/HX711
+        - ../Utilities/RS485
+        - ../Utilities/CUSTOM
+        - ../Utilities/Relay
+        - ../Utilities/SteerGear
+        - .cmsis/include
+        - ../Application/project/RTE/_project
+      libList: []
+    excludeList:
+      - <virtual_root>/Startup/startup_gd32f10x_cl.s
+      - <virtual_root>/Startup/startup_gd32f10x_md.s
+      - <virtual_root>/Startup/startup_gd32f10x_xd.s
+    settings:
+      debugger: cortex-debug
+    toolchain: AC5
+    toolchainConfigMap:
+      AC5:
+        archExtensions: ""
+        cpuType: Cortex-M3
+        floatingPointHardware: none
+        options:
+          version: 4
+          afterBuildTasks: []
+          asm-compiler:
+            defines: []
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: --diag_suppress=1 --diag_suppress=1295
+            C_FLAGS: --diag_suppress=1 --diag_suppress=1295
+            c99-mode: true
+            one-elf-section-per-function: true
+            optimization: level-0
+            warnings: all-warnings
+          global:
+            output-debug-info: enable
+            use-microLIB: true
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            output-format: elf
+            ro-base: "0x08000000"
+            rw-base: "0x20000000"
+            xo-base: ""
+        scatterFilePath: ../Application/project/output/Project.sct
+        storageLayout:
+          RAM:
+            - id: 1
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 3
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 1
+              isChecked: true
+              mem:
+                size: "0xc000"
+                startAddr: "0x20000000"
+              noInit: false
+              tag: IRAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: IRAM
+          ROM:
+            - id: 1
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 3
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 1
+              isChecked: true
+              isStartup: true
+              mem:
+                size: "0x40000"
+                startAddr: "0x8000000"
+              tag: IROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: IROM
+        useCustomScatterFile: false
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+      STLink:
+        address: "0x8000000"
+        bin: ""
+        elFile: None
+        optionBytes: .eide/project.st.option.bytes.ini
+        otherCmds: ""
+        proType: SWD
+        resetMode: default
+        runAfterProgram: true
+        speed: 4000
+    uploader: STLink

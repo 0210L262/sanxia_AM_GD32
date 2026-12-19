@@ -1,0 +1,37 @@
+# Keil / MDK build outputs
+Application/project/output/*
+!Application/project/output/Project.sct
+Application/project/list/
+*.o
+*.obj
+*.d
+*.dep
+*.crf
+*.axf
+*.elf
+*.hex
+*.bin
+*.s19
+*.map
+*.lst
+*.lnp
+*.htm
+*.uvguix.*
+*.uvoptx
+
+# EIDE build outputs and local state
+EIDE/build/
+EIDE/bin/
+EIDE/obj/
+EIDE/out/
+EIDE/.eide/log/
+EIDE/.eide.usr.ctx.json
+
+# IDE caches and local settings
+.vs/
+.vscode/launch.json
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
